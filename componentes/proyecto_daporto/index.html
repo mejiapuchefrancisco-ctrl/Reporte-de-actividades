@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Da Porto</title>
+<style>html,body{margin:0;background:#F4F7F4}.dash-skeleton{min-height:44px;border-radius:8px;background:linear-gradient(90deg,#eef3ef,#e2eae4,#eef3ef)}</style>
+<meta name='dash-one-writer'>
+<meta name='dash-form' content='dashboard'>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+#dash-root{--dash-gutter:0}
+.mc{--verde:#1A5632;--verde-osc:#123D24;--verde-claro:#CFE5D5;--verde-suave:#EEF5F0;--ambar:#C98A12;--ambar-txt:#7A4D00;--ambar-claro:#FBEFD3;--rojo:#B3261E;--rojo-txt:#8C1D17;--rojo-claro:#FBE4E1;--gris:#7E8D86;--fondo:#F3F4F0;--panel:#fff;--tinta:#16201A;--tinta-2:#3E4A42;--muted:#5B665E;--linea:#DDE2DA;--linea-2:#EDF0EA;--fd:Archivo,'Source Sans 3',system-ui,sans-serif;--fb:'Source Sans 3',system-ui,sans-serif;color-scheme:light;background:var(--fondo);color:var(--tinta);font:15px/1.5 var(--fb);min-height:100%}
+.mc *{box-sizing:border-box;min-width:0}
+.mc [hidden]{display:none!important}
+.mc button,.mc input{font:inherit}
+.mc .top{background:var(--verde-osc);color:#fff}
+.mc .top-in{max-width:1400px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.mc .brand{display:flex;align-items:center;gap:12px}
+.mc .logo{width:40px;height:40px;border-radius:10px;background:#fff;color:var(--verde-osc);display:flex;align-items:center;justify-content:center;font:800 15px var(--fd)}
+.mc .brand b{display:block;font:700 18px var(--fd)}
+.mc .brand span{font-size:13px;color:#B9D3C1}
+.mc .nav{display:flex;flex-wrap:wrap;background:#0D2E1B;border-radius:999px;padding:4px}
+.mc .nav button{border:0;background:transparent;color:#D7E6DC;padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer;min-height:44px}
+.mc .nav button[aria-selected=true]{background:#fff;color:var(--verde-osc);font-weight:700}
+.mc .wrap{max-width:1400px;margin:0 auto;padding:20px 24px 40px;display:flex;flex-direction:column;gap:22px}
+.mc .card{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.mc h2{margin:0;font:700 20px var(--fd)}
+.mc .sub{font-size:14px;color:var(--muted);margin:0}
+.mc h1{margin:0;font:700 clamp(24px,3vw,32px)/1.15 var(--fd);max-width:1050px;text-wrap:balance}
+.mc h1 b{color:var(--verde)}
+.mc .sublead{margin:6px 0 0;color:var(--muted);font-size:15px}
+.mc .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.mc .kpi{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--gris)}
+.mc .kpi.ok{border-top-color:var(--verde)}.mc .kpi.warn{border-top-color:var(--ambar)}.mc .kpi.bad{border-top-color:var(--rojo)}
+.mc .kpi .l{font-size:13px;color:var(--muted);font-weight:600}
+.mc .kpi .v{font:700 30px/1 var(--fd);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc .kpi .s{font-size:13px;font-weight:600;color:var(--tinta-2)}
+.mc .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.mc .filtros{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:12px 14px}
+.mc .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mc .grp>span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.mc .chip{min-height:40px;padding:4px 14px;border-radius:10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);font-weight:600;font-size:14px;cursor:pointer}
+.mc .chip[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.mc button:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.mc .fig{position:relative;min-height:300px}
+.mc .fig svg{display:block;width:100%}
+.mc .fig text{fill:var(--muted);font-size:12px;font-family:var(--fb)}
+.mc .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--linea);box-shadow:0 6px 24px rgba(22,32,26,.14);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:3}
+.mc .tip b{font-family:var(--fd)}
+.mc .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.mc .legend span{display:inline-flex;align-items:center;gap:6px}
+.mc .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.mc .sw.ln{height:3px;border-radius:2px}
+.mc .scroll{overflow:auto;max-height:34rem}
+.mc table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.mc th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:1px solid var(--linea);position:sticky;top:0;background:#fff;z-index:1}
+.mc td{padding:9px 8px;border-bottom:1px solid var(--linea-2);vertical-align:top}
+.mc .n{text-align:right;white-space:nowrap}
+.mc .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.mc .pill.ok{background:var(--verde-claro);color:var(--verde-osc)}.mc .pill.warn{background:var(--ambar-claro);color:var(--ambar-txt)}.mc .pill.bad{background:var(--rojo-claro);color:var(--rojo-txt)}.mc .pill.info{background:var(--linea-2);color:var(--tinta-2)}
+.mc .track{height:14px;background:var(--linea-2);border-radius:4px;overflow:hidden;display:flex}
+.mc .track i{display:block;height:100%}
+.mc .mrow{display:grid;grid-template-columns:minmax(0,4em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.mc details{font-size:14px;color:var(--tinta-2)}
+.mc details summary{cursor:pointer;font-weight:600;color:var(--tinta)}
+.mc details li{margin:4px 0}
+@media(max-width:600px){.mc .top-in,.mc .wrap{padding-left:14px;padding-right:14px}.mc .nav button{padding:8px 12px}}
+</style>
+
+<script src="d3.min.js"></script>
+<script>
+// Puente entre un dashboard hecho con la API `dash` (calc / draw / data / onData) y un componente de Streamlit.
+// Recibe {nombre_del_conjunto: [filas]} en `data_json` y expone window.dash con la misma interfaz que usa el dashboard.
+(() => {
+  const DATA = {}, CALCS = {}, cache = {}, subs = [], DRAWS = {};
+  let cargado = false;
+  const data = (id) => {
+    if (id in DATA) return { status: 'ok', data: DATA[id] };
+    if (id in CALCS) {
+      if (!cargado) return { status: 'loading', data: [] };
+      if (!(id in cache)) {
+        try { cache[id] = CALCS[id].fn(...CALCS[id].inputs.map((i) => data(i).data)); }
+        catch (e) { console.error('cálculo', id, e); cache[id] = null; }
+      }
+      return cache[id] == null ? { status: 'error', data: [] } : { status: 'ok', data: cache[id] };
+    }
+    return { status: cargado ? 'missing' : 'loading', data: [] };
+  };
+  const send = (type, extra) => { try { window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, extra || {}), '*'); } catch (e) {} };
+  let ultimaAltura = 0;
+  const altura = () => {
+    const h = Math.ceil(document.documentElement.scrollHeight) + 4;
+    if (Math.abs(h - ultimaAltura) > 2) { ultimaAltura = h; send('streamlit:setFrameHeight', { height: h }); }
+  };
+  const dibujar = (id) => {
+    const f = DRAWS[id];
+    if (!f) return;
+    document.querySelectorAll('[data-draw="' + id + '"]').forEach((el) => { try { f(el); } catch (e) { console.error('dibujo', id, e); } });
+  };
+  const correr = () => {
+    subs.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
+    Object.keys(DRAWS).forEach(dibujar);
+    requestAnimationFrame(altura);
+  };
+  window.dash = {
+    data,
+    calc: (id, o) => { CALCS[id] = o; },
+    draw: (id, fn) => { if (fn) DRAWS[id] = fn; dibujar(id); requestAnimationFrame(altura); },
+    onData: (fn) => { subs.push(fn); try { fn(); } catch (e) { console.error(e); } },
+    setLink: () => {}, refresh: () => {}, loader: () => {},
+    params: () => ({}), setParams: () => {}, resetParams: () => {},
+    colors: ['#1A5632', '#C98A12', '#3D6E8C', '#8A5A9E', '#7FB08A', '#B3261E', '#6B7F8C', '#D08C60'],
+  };
+  window.CO_cargar = (d) => {
+    for (const k of Object.keys(cache)) delete cache[k];
+    for (const k of Object.keys(DATA)) delete DATA[k];
+    Object.assign(DATA, d); cargado = true;
+    correr();
+  };
+  let ultimo = null;
+  window.addEventListener('message', (ev) => {
+    const m = ev.data;
+    if (!m || m.type !== 'streamlit:render') return;
+    const a = m.args || {};
+    if (a.data_json && a.data_json !== ultimo) { ultimo = a.data_json; window.CO_cargar(JSON.parse(a.data_json)); }
+    else requestAnimationFrame(altura);
+  });
+  let t = null;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { correr(); }, 150); });
+  try { new ResizeObserver(() => requestAnimationFrame(altura)).observe(document.body); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', () => {
+    send('streamlit:componentReady', { apiVersion: 1 });
+    const el = document.getElementById('co-data');   // vista previa fuera de Streamlit
+    if (el && el.textContent.trim()) window.CO_cargar(JSON.parse(el.textContent));
+  });
+})();
+
+</script>
+</head><body>
+<div id="dash-root">
+<div class='mc'>
+<div class='top'><div class='top-in'>
+<div class='brand'><div class='logo'>AIA</div><div><b>Da Porto · Control de obra</b><span>Mano de obra y programa · planillas hasta el 18-nov-2026</span></div></div>
+<div class='nav' role='tablist' aria-label='Vistas'><button role='tab' data-tab='resumen' aria-selected='true'>Resumen</button><button role='tab' data-tab='horas' aria-selected='false'>Horas</button><button role='tab' data-tab='mo' aria-selected='false'>MO vs proyectado</button><button role='tab' data-tab='programa' aria-selected='false'>Programa</button><button role='tab' data-tab='personal' aria-selected='false'>Personal</button></div>
+</div></div>
+<div class='wrap'>
+<section id='resumen' data-sec>
+<div><h1>De agosto a octubre la mano de obra operativa costó cerca de <b data-draw='t-gast' class='dash-skeleton' data-source='kpi' data-field='gastAgoOct' data-row='0'>—</b>, frente a <b data-draw='t-proy' class='dash-skeleton' data-source='kpi' data-field='proyAgoOct' data-row='0'>—</b> que el presupuesto programaba</h1>
+<p class='sublead'>Costo estimado: las planillas traen horas y no salarios. Se valoran con tarifas de referencia mientras compensación envía los salarios reales.</p></div>
+<div class='kpis' id='kpis' style='margin-top:18px'>
+<div class='kpi ok'><div class='l'>Personal activo</div><div class='v dash-skeleton' data-draw='k-act' data-source='kpi' data-field='activos' data-row='0'>—</div><div class='s'><span data-draw='k-ope' data-source='kpi' data-field='activosOpe' data-row='0'>—</span> operativos · <span data-draw='k-adm' data-source='kpi' data-field='activosAdm' data-row='0'>—</span> administrativos</div></div>
+<div class='kpi ok'><div class='l'>Horas-hombre operativas (jun–nov)</div><div class='v dash-skeleton' data-draw='k-hh' data-source='kpi' data-field='hhOpe' data-row='0'>—</div><div class='s'>Extra: <span data-draw='k-ext' data-source='kpi' data-field='pctExtra' data-row='0'>—</span> de las horas</div></div>
+<div class='kpi' data-tono='todo'><div class='l'>Gastado sobre proyectado (ago–oct)</div><div class='v dash-skeleton' data-draw='k-pct' data-source='kpi' data-field='pctProy' data-row='0'>—</div><div class='s'>Sin inclusiones rígidas: <span data-draw='k-pct2' data-source='kpi' data-field='pctSinInc' data-row='0'>—</span></div></div>
+<div class='kpi ok'><div class='l'>MO del presupuesto (costo directo)</div><div class='v dash-skeleton' data-draw='k-mo' data-source='kpi' data-field='moPpto' data-row='0'>—</div><div class='s'>Insumos [O] de las 426 actividades</div></div>
+</div>
+<div class='grid2' style='margin-top:20px'>
+<div class='card' id='r-horas'><h2>Horas-hombre por mes</h2><p class='sub'>Junio, julio y noviembre van claros: las planillas están incompletas o el mes no ha cerrado.</p><div class='fig dash-skeleton' data-draw='g-horas-mes' data-source='horas_mes' style='min-height:260px'></div><div class='legend'><span><i class='sw' style='background:#1A5632'></i>Operativo</span><span><i class='sw' style='background:#A9BBC6'></i>Administrativo</span></div></div>
+<div class='card' id='r-calidad'><h2>¿Las planillas dicen en qué se trabajó?</h2><p class='sub'>Horas operativas por quincena según cómo viene la actividad. La Q-22 ya usa códigos del presupuesto; la app los pondrá en todos los registros.</p><div data-draw='g-calidad' data-source='calidad_dato' class='dash-skeleton'></div><div class='legend'><span><i class='sw' style='background:#1A5632'></i>Con código del presupuesto</span><span><i class='sw' style='background:#C98A12'></i>Texto libre</span><span><i class='sw' style='background:#B3261E'></i>Sin actividad</span></div></div>
+</div>
+</section>
+<section id='horas' data-sec hidden>
+<div class='filtros'><div class='grp' role='group' aria-label='Tipo de personal'><span>Tipo</span><button class='chip' data-tipo='Todos' aria-pressed='true'>Todos</button><button class='chip' data-tipo='Operativo' aria-pressed='false'>Operativo</button><button class='chip' data-tipo='Administrativo' aria-pressed='false'>Administrativo</button></div></div>
+<div class='card' id='h-grafica' style='margin-top:20px'><h2>Horas ordinarias y extra por quincena</h2><p class='sub'>El número sobre cada barra es el % de horas extra. Q-12 a Q-15 solo traen el detalle diario de una persona.</p><div class='fig dash-skeleton' data-draw='g-quincena' data-source='horas_quincena'></div><div class='legend'><span><i class='sw' style='background:#1A5632'></i>Ordinarias</span><span><i class='sw' style='background:#C98A12'></i>Extra</span></div></div>
+<div class='card' id='h-tabla' style='margin-top:20px'><h2>Detalle por quincena</h2><div class='scroll'><table data-source='horas_quincena' data-row-key='quincena,tipo'><thead><tr><th data-field='quincena'>Quincena</th><th data-field='tipo'>Tipo</th><th>Fechas</th><th class='n' data-field='personas'>Personas</th><th class='n' data-field='horasOrd'>Ordinarias</th><th class='n' data-field='horasExtra'>Extra</th><th class='n'>% extra</th></tr></thead><tbody data-draw='tb-quincena'></tbody></table></div></div>
+</section>
+<section id='mo' data-sec hidden>
+<div><h1>Ago–oct: gastado estimado <b data-draw='m-gast' class='dash-skeleton' data-source='kpi' data-field='gastAgoOct' data-row='0'>—</b> · proyectado <b data-draw='m-proy' class='dash-skeleton' data-source='kpi' data-field='proyAgoOct' data-row='0'>—</b>, o <b data-draw='m-sin' class='dash-skeleton' data-source='kpi' data-field='proySinInc' data-row='0'>—</b> sin las inclusiones rígidas</h1>
+<p class='sublead'>Proyectado: MO de cada actividad del presupuesto repartida en días hábiles con las fechas del programa del 18-ago. Gastado: horas de las planillas × tarifa de referencia por cargo.</p></div>
+<div class='filtros' style='margin-top:20px'>
+<div class='grp' role='group' aria-label='Inclusiones rígidas'><span>Inclusiones rígidas</span><button class='chip' data-inc='si' aria-pressed='true'>Incluidas</button><button class='chip' data-inc='no' aria-pressed='false'>Sin incluir</button></div>
+<div class='grp' role='group' aria-label='Administración'><span>Administración</span><button class='chip' data-adm='no' aria-pressed='true'>Solo operativos</button><button class='chip' data-adm='si' aria-pressed='false'>Sumar nómina de administración</button></div>
+</div>
+<div class='card' id='mo-grafica' style='margin-top:20px'><h2>Proyectado vs gastado por mes</h2><p class='sub'>Barra clara: MO proyectada del mes. Barra verde: gastado estimado (clara si el mes está incompleto). Líneas: acumulados.</p><div class='fig dash-skeleton' data-draw='g-mo' data-source='mo_mensual' style='min-height:360px'></div><div class='legend'><span><i class='sw' style='background:#E3E8E1;border:1px dashed #9AA7A0'></i>Proyectado del mes</span><span><i class='sw' style='background:#1A5632'></i>Gastado estimado</span><span><i class='sw ln' style='background:#C98A12'></i>Proyectado acumulado</span><span><i class='sw ln' style='background:#123D24'></i>Gastado acumulado</span></div></div>
+<div class='grid2' style='margin-top:20px'>
+<div class='card' id='mo-mes'><h2>Detalle mensual</h2><div class='scroll'><table data-source='mo_mensual' data-row-key='mes'><thead><tr><th data-field='mes'>Mes</th><th data-field='dato'>Dato</th><th class='n' data-field='proyectado'>Proyectado</th><th class='n' data-field='gastadoOpe'>Gastado</th><th class='n'>Gastado / proyectado</th></tr></thead><tbody data-draw='tb-mo-mes'></tbody></table></div></div>
+<div class='card' id='mo-act'><h2>Dónde se fueron las horas operativas</h2><p class='sub'>Actividades del presupuesto con horas en las planillas (texto libre asignado por palabras clave).</p><div class='scroll'><table data-source='actividades_horas' data-row-key='codact'><thead><tr><th data-field='codact'>Código</th><th data-field='actividad'>Actividad</th><th class='n' data-field='horas'>Horas</th><th class='n' data-field='personas'>Personas</th><th class='n' data-field='costoEst'>Costo est.</th><th class='n' data-field='moPpto'>MO ppto</th></tr></thead><tbody data-draw='tb-act'></tbody></table></div></div>
+</div>
+<div class='card' id='mo-cap' style='margin-top:20px'><h2>Capítulos: MO del presupuesto y horas reales</h2><p class='sub'>Solo capítulos con MO propia o con horas registradas. «Consumido» = costo estimado sobre la MO del capítulo.</p><div class='scroll'><table data-source='capitulos' data-row-key='codcap'><thead><tr><th data-field='capitulo'>Capítulo</th><th data-field='frente'>Frente</th><th class='n' data-field='moPpto'>MO ppto</th><th class='n' data-field='horas'>Horas</th><th class='n' data-field='costoEst'>Costo est.</th><th class='n'>Consumido</th><th data-field='inicio'>Inicio</th><th data-field='fin'>Fin</th></tr></thead><tbody data-draw='tb-cap'></tbody></table></div></div>
+<details style='margin-top:16px'><summary>Cómo se calculó y qué supuestos tiene</summary><ul>
+<li>MO del presupuesto: suma de los insumos de mano de obra [O] de cada actividad del presupuesto del 27-nov. Las actividades subcontratadas [S] no tienen MO propia.</li>
+<li>Las fechas salen del programa del 18-ago por capítulo (preliminares, excavaciones, subestructura, estructura, acabados, urbanismo). El programa no trae % de avance.</li>
+<li>Inclusiones rígidas ($260,7 M de MO en el presupuesto) pesan mucho en la subestructura. Si las ejecuta un contratista especializado, use «Sin incluir».</li>
+<li>Tarifas: administración con el valor mes del presupuesto; oficial $3,50 M y ayudante $2,88 M al mes (costo promedio real de Milán en octubre de 2026). Extra × 1,25.</li>
+<li>Junio y julio: solo hay detalle diario de una persona (Q-12 a Q-15). Noviembre llega hasta el 18-nov (Q-22).</li>
+</ul></details>
+</section>
+<section id='programa' data-sec hidden>
+<div class='filtros'><div class='grp' role='group' aria-label='Nivel del programa'><span>Detalle</span><button class='chip' data-nivel='2' aria-pressed='true'>Etapas</button><button class='chip' data-nivel='3' aria-pressed='false'>Todas las tareas</button></div></div>
+<div class='card' id='p-gantt' style='margin-top:20px'><h2>Programa de obra · 18-ago-2026</h2><p class='sub'>Verde: ya debía terminar. Ámbar: en curso según el programa. Verde claro: aún no inicia. La línea roja es hoy.</p><div class='fig dash-skeleton' data-draw='g-gantt' data-source='programacion' style='min-height:240px'></div></div>
+</section>
+<section id='personal' data-sec hidden>
+<div class='card' id='p-cargos'><h2>Personal de las planillas por cargo</h2><p class='sub'>Activos = aparecen en la Q-22 (4 al 18-nov). Sin salarios. Los cargos de administración salen de los códigos 02.01 que usa la planilla.</p><div class='scroll'><table data-source='personal_cargo' data-row-key='cargo'><thead><tr><th data-field='cargo'>Cargo</th><th data-field='tipo'>Tipo</th><th class='n' data-field='activos'>Activos</th><th class='n' data-field='retirados'>Retirados</th></tr></thead><tbody data-draw='tb-pers'></tbody></table></div></div>
+<details id='notas' style='margin-top:16px'><summary>Qué revisar con la obra</summary><ul>
+<li>Las Notas dicen que hay 5 operativos vinculados; la Q-22 trae 7: Gonzalo Zapata y Mario Jaraba no están en la lista.</li>
+<li>Falta el cargo de Gonzalo Zapata y Mario Jaraba, y confirmar el de Jabes David Diez (aparece como supervisión de costos).</li>
+<li>Salarios: compensación aún no los envía. Hasta entonces el costo es un estimado.</li>
+<li>Avance físico: el programa no lo trae. Con el % por capítulo se puede comparar el gastado con la MO de lo ejecutado.</li>
+</ul></details>
+</section>
+</div>
+</div>
+
+</div>
+<script src="app.js"></script>
+</body></html>
