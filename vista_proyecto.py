@@ -8,6 +8,9 @@ Secretos esperados (Settings > Secrets de cada app):
     daporto = "ID_DEL_SHEET_DE_DA_PORTO"
     # opcional: pide un código antes de mostrar el tablero
     codigo_acceso = "palabra-clave"
+    # opcional: enlace del Apps Script que guarda las fechas reales de la vista Dirección
+    [programacion]
+    milan = "https://script.google.com/macros/s/XXXX/exec"
 """
 import io
 import json
@@ -25,7 +28,9 @@ PROYECTOS = {
         "nombre": "Milán Campestre",
         "ruta": os.path.join(_BASE, "componentes", "proyecto_milan"),
         "hojas": ["avance_frente", "nomina_mes", "personal_maestro", "movimientos", "personal_resumen",
-                  "capitulos", "mo_mensual", "actividades", "proximas", "necesidad_t20", "mo_frente"],
+                  "capitulos", "mo_mensual", "actividades", "proximas", "necesidad_t20", "mo_frente", "programacion_real"],
+        # hojas que pueden no existir todavía: si faltan, el tablero sigue funcionando
+        "opcionales": ["programacion_real"],
     },
     "daporto": {
         "nombre": "Da Porto",
@@ -58,7 +63,7 @@ def datos(clave):
     if local:
         xl = pd.read_excel(local, sheet_name=None, dtype=str, keep_default_na=False)
         for h in PROYECTOS[clave]["hojas"]:
-            salida[h] = xl[h].to_dict("records")
+            salida[h] = xl[h].to_dict("records") if h in xl else []
         return salida
     try:
         sheet_id = st.secrets["sheets"][clave]
@@ -66,7 +71,12 @@ def datos(clave):
         st.error(f"Falta el secreto sheets.{clave} con el ID del Google Sheet del proyecto.")
         st.stop()
     for h in PROYECTOS[clave]["hojas"]:
-        salida[h] = _leer_hoja(sheet_id, h).to_dict("records")
+        try:
+            salida[h] = _leer_hoja(sheet_id, h).to_dict("records")
+        except Exception:
+            if h not in PROYECTOS[clave].get("opcionales", []):
+                raise
+            salida[h] = []
     return salida
 
 
@@ -88,7 +98,23 @@ def _pedir_codigo():
     st.stop()
 
 
+def _config(clave):
+    """Enlace del Apps Script que guarda las fechas reales (secreto programacion.<clave>). No lleva la clave de registro."""
+    try:
+        cfg = {"endpoint": st.secrets["programacion"][clave]}
+    except Exception:
+        return {}
+    # Clave de guardado opcional (secreto programacion.<clave>_clave): la directora ya entró con el código de acceso,
+    # así no tiene que escribir nada para guardar.
+    try:
+        cfg["clave"] = st.secrets["programacion"][clave + "_clave"]
+    except Exception:
+        pass
+    return cfg
+
+
 def mostrar(clave):
     _pedir_codigo()
     d = datos(clave)
-    _componente(clave)(data_json=json.dumps(d, ensure_ascii=False), key=f"proy_{clave}", default=None)
+    _componente(clave)(data_json=json.dumps(d, ensure_ascii=False), config_json=json.dumps(_config(clave)),
+                       key=f"proy_{clave}", default=None)
